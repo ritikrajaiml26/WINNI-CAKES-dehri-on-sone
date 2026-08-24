@@ -1,0 +1,32 @@
+{% load static %}
+<!-- Announcement Bar (Desktop Only) -->
+<div class="hidden md:block bg-gradient-to-r from-winni-900 via-winni-700 to-winni-accent text-white text-xs py-1.5 px-4 font-medium transition-all">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+    
+    <!-- Left badge -->
+    <div class="flex items-center gap-2 truncate">
+      <span class="inline-flex items-center gap-1 bg-yellow-400 text-slate-900 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-sm">
+        <i class="fa-solid fa-bolt"></i> 10-Min Fast Delivery
+      </span>
+      <span class="hidden sm:inline opacity-90">
+        • Serving: <strong class="font-bold text-yellow-200">Dehri-on-Sone</strong> • <strong class="font-bold text-pink-100">Sasaram</strong> • <strong class="font-bold text-pink-100">Aurangabad</strong>
+      </span>
+      <span class="sm:hidden truncate opacity-90">
+        Dehri • Sasaram • Aurangabad
+      </span>
+    </div>
+
+    <!-- Right guarantee badge -->
+    <div class="flex items-center gap-3 shrink-0 text-[10px] md:text-[11px]">
+      <span class="inline-flex items-center gap-1 text-green-300 font-bold bg-black/20 px-2 py-0.5 rounded-full border border-green-400/30">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        100% Eggless Bakery
+      </span>
+      <span class="hidden md:inline-flex items-center gap-1 opacity-80 hover:opacity-100 transition cursor-pointer" @click="$store.app.locationModalOpen = true">
+        <i class="fa-solid fa-store text-yellow-300"></i>
+        <span>Gauri Vishwanath Enterprises</span>
+      </span>
+    </div>
+
+  </div>
+</div>

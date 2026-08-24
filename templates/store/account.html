@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Account | Winni Cakes{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8">
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">My Account</span>
+    </nav>
+
+    <!-- User Profile Header Card -->
+    <div class="bg-gradient-to-r from-winni-700 to-winni-accent text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center text-3xl font-heading font-black border-2 border-white/60 shadow-lg">
+          R
+        </div>
+        <div class="space-y-1">
+          <span class="text-[10px] font-extrabold uppercase bg-yellow-400 text-slate-950 px-2 py-0.5 rounded-full">
+            VIP Celebration Member
+          </span>
+          <h1 class="font-heading font-black text-2xl sm:text-3xl">Ritik Raj</h1>
+          <p class="text-xs text-pink-100 font-medium flex items-center gap-2">
+            <span>📞 +91 90650 12177</span>
+            <span>•</span>
+            <span>📍 Dehri-on-Sone</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="self-start sm:self-center">
+        <span class="text-xs font-bold bg-white text-winni-700 px-3.5 py-2 rounded-xl shadow">
+          ⚡ 10-Min Fast Delivery Active
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Account Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      
+      <!-- Card 1: My Orders -->
+      <a 
+        href="{% url 'store:orders_history' %}"
+        class="p-5 bg-white rounded-3xl border border-purple-100 shadow-2xs hover:border-purple-300 hover:shadow-md transition flex items-center justify-between group"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-purple-100 text-winni-700 flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-winni-700 transition">My Orders & Tracking</h3>
+            <p class="text-xs text-slate-500">View active orders, track live & reorder</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-winni-700 transition"></i>
+      </a>
+
+      <!-- Card 2: Wishlist -->
+      <div 
+        @click="$store.app.triggerToast(`${Object.keys($store.app.wishlist).length} items saved in Wishlist ❤️`)"
+        class="p-5 bg-white rounded-3xl border border-purple-100 shadow-2xs hover:border-purple-300 hover:shadow-md transition flex items-center justify-between group cursor-pointer"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-pink-600 transition">Saved Wishlist</h3>
+            <p class="text-xs text-slate-500">Favorite birthday cakes & celebration treats</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-pink-600 transition"></i>
+      </div>
+
+      <!-- Card 3: Saved Delivery Addresses -->
+      <div 
+        @click="$store.app.locationModalOpen = true"
+        class="p-5 bg-white rounded-3xl border border-purple-100 shadow-2xs hover:border-purple-300 hover:shadow-md transition flex items-center justify-between group cursor-pointer"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-winni-700 transition">Saved Addresses</h3>
+            <p class="text-xs text-slate-500">Dehri-on-Sone, Sasaram & Aurangabad</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-winni-700 transition"></i>
+      </div>
+
+      <!-- Card 4: Help & Customer Support -->
+      <a 
+        href="{% url 'store:support' %}"
+        class="p-5 bg-white rounded-3xl border border-purple-100 shadow-2xs hover:border-purple-300 hover:shadow-md transition flex items-center justify-between group"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-green-100 text-winni-green flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-winni-green transition">Help & Store Support</h3>
+            <p class="text-xs text-slate-500">Call Dehri desk or chat on WhatsApp</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-winni-green transition"></i>
+      </a>
+
+    </div>
+
+    <!-- Saved Addresses Overview Box -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-heading font-black text-base text-slate-900">Saved Delivery Locations</h3>
+        <button @click="$store.app.locationModalOpen = true" class="text-xs font-bold text-winni-700 hover:underline">
+          + Switch City
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        {% for addr in saved_addresses %}
+        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between font-bold text-slate-900">
+            <span>{{ addr.type }} ({{ addr.city }})</span>
+            {% if addr.is_default %}<span class="text-[9px] font-black text-winni-green uppercase">DEFAULT</span>{% endif %}
+          </div>
+          <p class="text-[11px] text-slate-500 leading-tight">{{ addr.line }}</p>
+          <span class="text-[10px] text-winni-accent font-bold block">{{ addr.phone }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Store & License Info -->
+    <div class="p-4 bg-purple-50 rounded-2xl border border-purple-200 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="space-y-0.5">
+        <strong class="text-slate-900 font-bold block">Winni Cakes & More • Dehri-on-Sone</strong>
+        <span>Franchise: Gauri Vishwanath Enterprises (Reg: 100CDPS2424N1ZN)</span>
+      </div>
+      <span class="text-winni-green font-extrabold flex items-center gap-1 shrink-0">
+        <i class="fa-solid fa-shield-halved"></i> 100% Pure Veg Certified
+      </span>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

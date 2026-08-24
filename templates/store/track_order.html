@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Track Live Order #{{ order.id }} | Winni Cakes{% endblock %}
+
+{% block content %}
+<div 
+  class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8"
+  x-data="{
+    trackStage: 'preparing', // 'placed', 'confirmed', 'preparing', 'ready', 'dispatched', 'delivered'
+    selectedTrackCity: '{{ order.city }}',
+
+    setStage(stage) {
+      this.trackStage = stage;
+      $store.app.triggerToast(`Simulating tracking stage: ${stage.toUpperCase()}`);
+    }
+  }"
+>
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <a href="{% url 'store:orders_history' %}" class="hover:text-winni-700">Orders</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">Track #{{ order.id }}</span>
+    </nav>
+
+    <!-- Top Live Order Status Banner -->
+    <div class="bg-gradient-to-r from-winni-900 via-winni-700 to-winni-accent text-white rounded-3xl p-5 sm:p-7 shadow-xl relative overflow-hidden">
+      
+      <!-- Background Orb -->
+      <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
+              LIVE TRACKING
+            </span>
+            <span class="text-xs text-pink-200 font-semibold">Order #{{ order.id }}</span>
+          </div>
+          <h1 class="font-heading font-black text-2xl sm:text-3xl tracking-tight">
+            <template x-if="trackStage === 'preparing'">
+              <span>🔄 Live Baking in Live Kitchen...</span>
+            </template>
+            <template x-if="trackStage === 'ready'">
+              <span>📦 Packed & Quality Sealed!</span>
+            </template>
+            <template x-if="trackStage === 'dispatched'">
+              <span>🛵 Express Rider on Highway to you!</span>
+            </template>
+            <template x-if="trackStage === 'delivered'">
+              <span>🎉 Celebration Delivered!</span>
+            </template>
+          </h1>
+          <p class="text-xs text-pink-100 font-medium flex items-center gap-1.5 pt-1">
+            <i class="fa-solid fa-bolt text-yellow-300"></i>
+            <span>Estimated delivery in <strong class="font-black text-yellow-200">{{ order.eta }}</strong> to <strong class="font-black underline" x-text="selectedTrackCity"></strong></span>
+          </p>
+        </div>
+
+        <!-- Call / WhatsApp Rider Buttons -->
+        <div class="flex items-center gap-2.5 shrink-0 self-start md:self-center">
+          <a 
+            href="tel:+919065012177" 
+            class="bg-white hover:bg-yellow-300 text-slate-900 px-4 py-2.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider shadow transition active:scale-95 flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-phone text-winni-700"></i>
+            <span>CALL HUB</span>
+          </a>
+          <a 
+            href="https://wa.me/919065012177?text=Hi%20Winni%20Cakes,%20tracking%20my%20order%20%23{{ order.id }}" 
+            target="_blank"
+            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider shadow transition active:scale-95 flex items-center gap-1.5"
+          >
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>WHATSAPP</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Demo Interactive Stage Simulator Pills (For Shop Owner Demo) -->
+      <div class="mt-4 pt-3 border-t border-white/20 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[10px] font-bold text-pink-200 uppercase tracking-wider">Demo Stage Simulator:</span>
+        <button 
+          @click="setStage('preparing')"
+          :class="{'bg-yellow-400 text-slate-950 font-black': trackStage === 'preparing', 'bg-white/15 text-white': trackStage !== 'preparing'}"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition"
+        >
+          1. Preparing
+        </button>
+        <button 
+          @click="setStage('ready')"
+          :class="{'bg-yellow-400 text-slate-950 font-black': trackStage === 'ready', 'bg-white/15 text-white': trackStage !== 'ready'}"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition"
+        >
+          2. Packed
+        </button>
+        <button 
+          @click="setStage('dispatched')"
+          :class="{'bg-yellow-400 text-slate-950 font-black': trackStage === 'dispatched', 'bg-white/15 text-white': trackStage !== 'dispatched'}"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition"
+        >
+          3. Out For Delivery
+        </button>
+        <button 
+          @click="setStage('delivered')"
+          :class="{'bg-yellow-400 text-slate-950 font-black': trackStage === 'delivered', 'bg-white/15 text-white': trackStage !== 'delivered'}"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition"
+        >
+          4. Delivered
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Main Grid: Interactive Map Visual & Tracking Timeline -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- =================================================================== -->
+      <!-- LEFT: VISUAL DELIVERY JOURNEY ROUTE & ANIMATION -->
+      <!-- =================================================================== -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Animated Visual Route Canvas Box -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-purple-100 shadow-2xs space-y-5">
+          
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading font-black text-lg text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-map-location-dot text-winni-700"></i>
+              <span>Live Delivery Simulation Route</span>
+            </h3>
+            <span class="text-[10px] font-black uppercase text-winni-green bg-green-50 px-2 py-0.5 rounded border border-green-200">
+              ⚡ FAST DISPATCH
+            </span>
+          </div>
+
+          <!-- Visual Delivery Route Container -->
+          <div class="relative bg-slate-900 rounded-2xl p-6 text-white overflow-hidden shadow-inner border border-slate-800">
+            
+            <!-- Background Map Grid Graphic -->
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#E81C7E_1px,transparent_1px)] [background-size:12px_12px]"></div>
+
+            <div class="relative z-10 space-y-8">
+              
+              <!-- Route Path Graphic -->
+              <div class="flex items-center justify-between relative">
+                
+                <!-- Connector Dashed Route Line -->
+                <div class="absolute top-1/2 left-8 right-8 h-1 bg-slate-700 -translate-y-1/2 z-0">
+                  <div 
+                    class="h-full bg-gradient-to-r from-winni-700 via-yellow-400 to-winni-green transition-all duration-700"
+                    :style="`width: ${trackStage === 'preparing' ? '30%' : (trackStage === 'ready' ? '60%' : (trackStage === 'dispatched' ? '85%' : '100%'))}`"
+                  ></div>
+                </div>
+
+                <!-- Point 1: Winni Store Hub -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                  <div class="w-12 h-12 rounded-2xl bg-winni-700 text-white flex items-center justify-center text-lg shadow-lg border-2 border-white">
+                    <i class="fa-solid fa-store"></i>
+                  </div>
+                  <span class="text-[10px] font-black uppercase mt-1.5 text-yellow-300">Winni Hub</span>
+                  <span class="text-[9px] text-slate-400">Dehri-on-Sone</span>
+                </div>
+
+                <!-- Point 2: Rider on Route -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                  <div 
+                    :class="{'bg-yellow-400 text-slate-950 scale-110 shadow-xl shadow-yellow-400/40': trackStage === 'dispatched' || trackStage === 'ready', 'bg-slate-700 text-slate-400': trackStage === 'preparing', 'bg-winni-green text-white': trackStage === 'delivered'}"
+                    class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg transition-all duration-500 border-2 border-white"
+                  >
+                    <i class="fa-solid fa-motorcycle"></i>
+                  </div>
+                  <span class="text-[10px] font-black uppercase mt-1.5" :class="trackStage === 'dispatched' ? 'text-yellow-300' : 'text-slate-400'">Rider</span>
+                  <span class="text-[9px] text-slate-400">Express Courier</span>
+                </div>
+
+                <!-- Point 3: Customer Location -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                  <div 
+                    :class="{'bg-winni-green text-white scale-110 shadow-xl shadow-green-500/40': trackStage === 'delivered', 'bg-slate-700 text-slate-400': trackStage !== 'delivered'}"
+                    class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg transition-all duration-500 border-2 border-white"
+                  >
+                    <i class="fa-solid fa-gift"></i>
+                  </div>
+                  <span class="text-[10px] font-black uppercase mt-1.5" :class="trackStage === 'delivered' ? 'text-green-300' : 'text-slate-400'">Your Door</span>
+                  <span class="text-[9px] text-slate-400" x-text="selectedTrackCity"></span>
+                </div>
+
+              </div>
+
+              <!-- Location Switcher Pills -->
+              <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-[11px] text-slate-400 font-semibold">Simulate Town Route:</span>
+                <div class="flex items-center gap-1.5">
+                  <button 
+                    @click="selectedTrackCity = 'Dehri-on-Sone'"
+                    :class="{'bg-winni-700 text-white font-bold': selectedTrackCity === 'Dehri-on-Sone', 'bg-slate-800 text-slate-400': selectedTrackCity !== 'Dehri-on-Sone'}"
+                    class="px-2 py-1 rounded-lg text-[10px] transition"
+                  >
+                    Dehri (10m)
+                  </button>
+                  <button 
+                    @click="selectedTrackCity = 'Sasaram'"
+                    :class="{'bg-winni-700 text-white font-bold': selectedTrackCity === 'Sasaram', 'bg-slate-800 text-slate-400': selectedTrackCity !== 'Sasaram'}"
+                    class="px-2 py-1 rounded-lg text-[10px] transition"
+                  >
+                    Sasaram (20m)
+                  </button>
+                  <button 
+                    @click="selectedTrackCity = 'Aurangabad'"
+                    :class="{'bg-winni-700 text-white font-bold': selectedTrackCity === 'Aurangabad', 'bg-slate-800 text-slate-400': selectedTrackCity !== 'Aurangabad'}"
+                    class="px-2 py-1 rounded-lg text-[10px] transition"
+                  >
+                    Aurangabad (25m)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Rider Contact & Hub Detail Card -->
+          <div class="p-4 bg-purple-50/70 rounded-2xl border border-purple-100 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-winni-700 text-white flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-helmet-safety"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Rider: Rajesh Sharma (Winni Express)</h4>
+                <p class="text-[11px] text-slate-600">Assigned from Dehri-on-Sone Central Live Kitchen</p>
+                <p class="text-[10px] text-winni-accent font-bold mt-0.5">📞 Direct: +91 90650 12177</p>
+              </div>
+            </div>
+            
+            <a 
+              href="tel:+919065012177" 
+              class="w-10 h-10 rounded-xl bg-winni-green text-white flex items-center justify-center shadow transition active:scale-90"
+              title="Call Rider"
+            >
+              <i class="fa-solid fa-phone text-sm"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- RIGHT: 6-STEP ANIMATED ORDER TIMELINE & ITEMS SUMMARY -->
+      <!-- =================================================================== -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- 6-Step Timeline Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-5">
+          <h3 class="font-heading font-black text-lg text-slate-900 pb-3 border-b border-slate-100">
+            Order Progress
+          </h3>
+
+          <!-- Step Progression List -->
+          <div class="space-y-4 relative">
+            
+            <!-- Step 1: Placed -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-7 h-7 rounded-full bg-winni-green text-white flex items-center justify-center text-xs shrink-0 shadow-xs">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Order Placed</h4>
+                <p class="text-[11px] text-slate-500">Your celebration order has been received by system.</p>
+              </div>
+            </div>
+
+            <!-- Step 2: Confirmed -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-7 h-7 rounded-full bg-winni-green text-white flex items-center justify-center text-xs shrink-0 shadow-xs">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Order Confirmed</h4>
+                <p class="text-[11px] text-slate-500">Winni Cakes kitchen has accepted the order.</p>
+              </div>
+            </div>
+
+            <!-- Step 3: Preparing (Active state) -->
+            <div class="flex items-start gap-3.5">
+              <div 
+                :class="{'bg-amber-400 text-slate-950 animate-pulse ring-4 ring-amber-100': trackStage === 'preparing', 'bg-winni-green text-white': trackStage !== 'preparing'}"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 transition"
+              >
+                <i :class="trackStage === 'preparing' ? 'fa-solid fa-fire' : 'fa-solid fa-check'"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Baking Fresh in Live Kitchen</h4>
+                <p class="text-[11px] text-slate-500">100% Eggless pure vegetarian sponge & cream icing.</p>
+              </div>
+            </div>
+
+            <!-- Step 4: Ready -->
+            <div class="flex items-start gap-3.5">
+              <div 
+                :class="{'bg-winni-green text-white': trackStage === 'ready' || trackStage === 'dispatched' || trackStage === 'delivered', 'bg-slate-200 text-slate-400': trackStage === 'preparing'}"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 transition"
+              >
+                <i class="fa-solid fa-box"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Packed & Safety Sealed</h4>
+                <p class="text-[11px] text-slate-500">Inspected with tamper-proof seal and party candles.</p>
+              </div>
+            </div>
+
+            <!-- Step 5: Out for Delivery -->
+            <div class="flex items-start gap-3.5">
+              <div 
+                :class="{'bg-yellow-400 text-slate-950 animate-pulse ring-4 ring-yellow-100': trackStage === 'dispatched', 'bg-winni-green text-white': trackStage === 'delivered', 'bg-slate-200 text-slate-400': trackStage === 'preparing' || trackStage === 'ready'}"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 transition"
+              >
+                <i class="fa-solid fa-motorcycle"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Out for Delivery</h4>
+                <p class="text-[11px] text-slate-500">Dedicated express rider en route on local highway.</p>
+              </div>
+            </div>
+
+            <!-- Step 6: Delivered -->
+            <div class="flex items-start gap-3.5">
+              <div 
+                :class="{'bg-winni-green text-white': trackStage === 'delivered', 'bg-slate-200 text-slate-400': trackStage !== 'delivered'}"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 transition"
+              >
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Delivered & Celebration Time!</h4>
+                <p class="text-[11px] text-slate-500">Handed over fresh at your doorstep.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Ordered Items Summary Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-3">
+          <h4 class="font-heading font-black text-sm sm:text-base text-slate-900 pb-2 border-b border-slate-100">
+            Items in this Order
+          </h4>
+
+          <div class="space-y-3">
+            {% for itm in order.items %}
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2.5 truncate">
+                <img src="{% static itm.image %}" alt="{{ itm.name }}" class="w-10 h-10 rounded-xl object-cover border border-purple-50">
+                <div class="truncate">
+                  <h5 class="font-bold text-slate-900 truncate">{{ itm.name }}</h5>
+                  {% if itm.custom_message %}
+                  <span class="text-[10px] text-pink-600 font-semibold block">"{{ itm.custom_message }}"</span>
+                  {% endif %}
+                </div>
+              </div>
+              <span class="font-black text-slate-900">₹{{ itm.price }}</span>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex justify-between text-xs font-black text-slate-900">
+            <span>Paid via {{ order.payment_method }}</span>
+            <span class="text-winni-700 text-sm">₹{{ order.total }}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

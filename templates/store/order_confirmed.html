@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed #{{ order.id }} | Winni Cakes{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-8 sm:py-16 flex items-center justify-center">
+  <div class="max-w-xl w-full mx-auto px-4">
+    
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-purple-100 shadow-xl text-center space-y-6 relative overflow-hidden">
+      
+      <!-- Ambient Glow in background -->
+      <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-pink-100 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-purple-100 blur-2xl pointer-events-none"></div>
+
+      <!-- Animated Green Success Checkmark Badge -->
+      <div class="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-green-500 to-emerald-400 text-white flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-green-500/30 animate-bounce">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <!-- Main Headline & Subtitle -->
+      <div class="space-y-2 relative z-10">
+        <span class="text-xs font-black text-winni-green uppercase tracking-widest bg-green-50 px-3 py-1 rounded-full border border-green-200">
+          Order #{{ order.id }} Confirmed
+        </span>
+        <h1 class="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight">
+          Your Celebration is on the Way! 🎉
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium max-w-sm mx-auto">
+          Winni Cakes live kitchen at Dehri-on-Sone has accepted your order and started baking fresh.
+        </p>
+      </div>
+
+      <!-- 10-Min Delivery ETA Card -->
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-purple-50 via-pink-50 to-amber-50 rounded-2xl border border-purple-100/80 shadow-2xs space-y-2 relative z-10 text-left">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-winni-700 font-black text-xs sm:text-sm uppercase">
+            <i class="fa-solid fa-bolt-lightning text-yellow-500 text-base"></i>
+            <span>⚡ Express Target: {{ order.eta }}</span>
+          </div>
+          <span class="text-[10px] font-extrabold bg-winni-700 text-white px-2 py-0.5 rounded-full">
+            LIVE PREP
+          </span>
+        </div>
+
+        <div class="pt-2 border-t border-purple-200/50 flex items-center justify-between text-xs text-slate-600">
+          <span>Delivering to: <strong class="font-bold text-slate-900">{{ order.city }}</strong></span>
+          <span class="font-black text-slate-900">Total: ₹{{ order.total }}</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative z-10">
+        
+        <!-- Track Order Button -->
+        <a 
+          href="{% url 'store:track_order_detail' order.id %}"
+          class="w-full sm:w-auto bg-winni-gradient hover:opacity-95 text-white px-8 py-4 rounded-2xl font-heading font-black text-xs sm:text-sm uppercase tracking-wider shadow-winni-glow transition-all active:scale-95 flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-location-crosshairs text-yellow-300"></i>
+          <span>TRACK LIVE ORDER</span>
+        </a>
+
+        <!-- Continue Shopping Button -->
+        <a 
+          href="{% url 'store:home' %}"
+          class="w-full sm:w-auto bg-slate-100 hover:bg-purple-50 text-slate-800 hover:text-winni-700 border border-slate-200 px-6 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider transition"
+        >
+          Continue Shopping
+        </a>
+
+      </div>
+
+      <!-- Support Strip -->
+      <div class="pt-2 text-xs text-slate-400 flex items-center justify-center gap-1.5 font-medium">
+        <i class="fa-solid fa-phone text-winni-accent text-[11px]"></i>
+        <span>Need assistance? Call Dehri Hub: <a href="tel:+919065012177" class="text-winni-700 font-bold hover:underline">+91 90650 12177</a></span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

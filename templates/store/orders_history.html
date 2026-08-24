@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Celebration Orders | Winni Cakes{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <a href="{% url 'store:account' %}" class="hover:text-winni-700">Account</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">My Orders</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-white rounded-3xl p-5 sm:p-7 border border-purple-100 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          My Celebration Orders
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+          View active fast-deliveries and past orders from Winni Cakes Dehri-on-Sone hub.
+        </p>
+      </div>
+
+      <a 
+        href="{% url 'store:product_list' %}"
+        class="bg-winni-700 hover:bg-winni-accent text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow transition self-start sm:self-center"
+      >
+        + Order Fresh Treats
+      </a>
+    </div>
+
+    <!-- Orders List -->
+    <div class="space-y-4">
+      {% for ord in orders %}
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4 hover:border-purple-300 transition">
+        
+        <!-- Order Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="font-heading font-black text-slate-900 text-sm sm:text-base">
+              Order #{{ ord.id }}
+            </span>
+            <span class="text-xs text-slate-400">•</span>
+            <span class="text-xs text-slate-500 font-medium">{{ ord.date }}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span 
+              class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full {% if ord.status == 'preparing' %}bg-amber-100 text-amber-900 border border-amber-300{% else %}bg-green-100 text-green-900 border border-green-300{% endif %}"
+            >
+              {{ ord.status_label }}
+            </span>
+            <span class="text-xs font-black text-slate-900">₹{{ ord.total }}</span>
+          </div>
+        </div>
+
+        <!-- Order Items Loop -->
+        <div class="space-y-3">
+          {% for itm in ord.items %}
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="{% static itm.image %}" alt="{{ itm.name }}" class="w-12 h-12 rounded-xl object-cover border border-purple-50 shadow-2xs shrink-0">
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">{{ itm.name }}</h4>
+                <p class="text-[11px] text-slate-500">Qty: {{ itm.qty }} • 100% Eggless</p>
+                {% if itm.custom_message %}
+                <p class="text-[10px] text-pink-600 font-semibold italic">"{{ itm.custom_message }}"</p>
+                {% endif %}
+              </div>
+            </div>
+            <span class="text-xs font-black text-slate-900">₹{{ itm.price }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Address & Action Buttons Row -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="text-slate-500 text-[11px] flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-winni-700"></i>
+            <span>{{ ord.address }}</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            {% if ord.status == 'preparing' %}
+            <a 
+              href="{% url 'store:track_order_detail' ord.id %}"
+              class="bg-amber-400 hover:bg-yellow-400 text-slate-950 px-4 py-2 rounded-xl font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-location-crosshairs"></i>
+              <span>Track Live</span>
+            </a>
+            {% else %}
+            <a 
+              href="{% url 'store:track_order_detail' ord.id %}"
+              class="bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-winni-700 px-3 py-2 rounded-xl font-bold text-xs transition"
+            >
+              View Details
+            </a>
+            {% endif %}
+
+            <button 
+              @click="$store.app.triggerToast('Added items from Order #{{ ord.id }} to cart! 🎂'); $store.app.cartDrawerOpen = true;"
+              class="bg-winni-green hover:bg-winni-greenDark text-white px-4 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 active:scale-95"
+            >
+              <i class="fa-solid fa-rotate-right text-[10px]"></i>
+              <span>Reorder</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

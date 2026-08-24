@@ -1,0 +1,44 @@
+{% load static %}
+<!-- Ultra-Premium Mobile Bottom App Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/92 backdrop-blur-xl border-t border-purple-100/80 px-4 py-2 shadow-[0_-8px_30px_rgba(0,0,0,0.06)]">
+  <div class="grid grid-cols-4 items-center text-center">
+    
+    <!-- Home Tab -->
+    <a href="{% url 'store:home' %}" class="flex flex-col items-center justify-center py-0.5 text-winni-royal font-black transition active:scale-90">
+      <div class="w-8 h-8 rounded-full bg-purple-100/90 flex items-center justify-center text-xs text-winni-royal shadow-2xs">
+        <i class="fa-solid fa-house"></i>
+      </div>
+      <span class="text-[10px] mt-0.5 tracking-tight font-black text-winni-royal">Home</span>
+    </a>
+
+    <!-- Categories Tab -->
+    <a href="{% url 'store:product_list' %}" class="flex flex-col items-center justify-center py-0.5 text-slate-500 hover:text-winni-royal font-bold transition active:scale-90">
+      <div class="w-8 h-8 flex items-center justify-center text-xs">
+        <i class="fa-solid fa-shapes"></i>
+      </div>
+      <span class="text-[10px] mt-0.5 tracking-tight">Categories</span>
+    </a>
+
+    <!-- Cart Tab (With Badge) -->
+    <button @click="$store.app.cartDrawerOpen = true" class="flex flex-col items-center justify-center py-0.5 text-slate-500 hover:text-winni-royal font-bold transition active:scale-90 relative cursor-pointer">
+      <div class="w-8 h-8 flex items-center justify-center text-xs relative">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span 
+          x-show="$store.app.cartCount > 0"
+          x-text="$store.app.cartCount"
+          class="absolute -top-1 -right-1 bg-gradient-to-r from-winni-accent to-pink-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md"
+        ></span>
+      </div>
+      <span class="text-[10px] mt-0.5 tracking-tight">Cart</span>
+    </button>
+
+    <!-- Account Tab -->
+    <a href="{% url 'store:account' %}" class="flex flex-col items-center justify-center py-0.5 text-slate-500 hover:text-winni-royal font-bold transition active:scale-90">
+      <div class="w-8 h-8 flex items-center justify-center text-xs">
+        <i class="fa-regular fa-user"></i>
+      </div>
+      <span class="text-[10px] mt-0.5 tracking-tight">Account</span>
+    </a>
+
+  </div>
+</nav>

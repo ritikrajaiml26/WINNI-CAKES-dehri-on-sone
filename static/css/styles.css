@@ -1,0 +1,178 @@
+/* ==========================================================================
+   WINNI CAKES — ULTRA PREMIUM LUXURY DESIGN SYSTEM
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+:root {
+  --winni-royal: #4A0350;
+  --winni-primary: #6B0870;
+  --winni-accent: #D81B60;
+  --winni-gold: #D4AF37;
+  --winni-gold-light: #FBF0D9;
+  --winni-green: #059669;
+  --winni-surface: #FAF9FC;
+  --winni-border: rgba(107, 8, 112, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1E1B26;
+  background-color: #FAF9FC;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-serif-luxury {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Luxury Card Shadows & Glows */
+.shadow-luxury {
+  box-shadow: 0 10px 30px -5px rgba(107, 8, 112, 0.07), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+}
+
+.shadow-luxury-hover {
+  box-shadow: 0 20px 40px -8px rgba(107, 8, 112, 0.14), 0 8px 16px -3px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+}
+
+.shadow-winni-glow {
+  box-shadow: 0 8px 24px -4px rgba(216, 27, 96, 0.35);
+}
+
+/* Luxury Gradients */
+.bg-winni-royal-gradient {
+  background: linear-gradient(135deg, #38023E 0%, #5E0664 50%, #8E0E75 100%);
+}
+
+.bg-winni-card-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBFE 100%);
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+}
+
+.text-gradient-royal {
+  background: linear-gradient(135deg, #4A0350 0%, #D81B60 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(107, 8, 112, 0.06);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.glass-dark {
+  background: rgba(24, 24, 27, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Story Highlights Ring */
+@keyframes ringSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.story-ring {
+  padding: 2.5px;
+  background: linear-gradient(45deg, #D81B60, #FFB703, #6B0870, #D81B60);
+  background-size: 300% 300%;
+  border-radius: 9999px;
+  animation: ringGradient 4s ease infinite;
+}
+
+@keyframes ringGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Product Card Luxury Feel */
+.luxury-card {
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 1px solid rgba(107, 8, 112, 0.08);
+}
+
+.luxury-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(107, 8, 112, 0.22);
+  box-shadow: 0 16px 36px -6px rgba(107, 8, 112, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* 100% Veg Symbol */
+.veg-symbol {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #059669;
+  padding: 1.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: white;
+}
+.veg-symbol-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #059669;
+  border-radius: 9999px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F1F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4A5C9;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6B0870;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

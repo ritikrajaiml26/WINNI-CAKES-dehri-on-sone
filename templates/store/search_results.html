@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search results for "{{ query }}" | Winni Cakes{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">Search</span>
+      {% if query %}
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-slate-700">"{{ query }}"</span>
+      {% endif %}
+    </nav>
+
+    <!-- Search Input Header -->
+    <div class="bg-white rounded-3xl p-5 sm:p-7 border border-purple-100 shadow-2xs space-y-4">
+      
+      <form action="{% url 'store:search' %}" method="GET" class="relative flex items-center">
+        <div class="w-10 h-10 rounded-2xl bg-purple-50 text-winni-700 flex items-center justify-center text-base shrink-0 mr-3">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <input 
+          type="text" 
+          name="q" 
+          value="{{ query }}"
+          placeholder="Search cakes, pizza, burger, pastry, decoration..."
+          class="w-full bg-slate-50 border border-slate-200 focus:border-winni-700 focus:bg-white rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 outline-none transition"
+        >
+        <button 
+          type="submit"
+          class="absolute right-2 bg-winni-700 hover:bg-winni-accent text-white px-5 py-2 rounded-xl text-xs font-bold transition-all shadow"
+        >
+          Search
+        </button>
+      </form>
+
+      <!-- Related Search Suggestions -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+        <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider shrink-0">
+          Related Searches:
+        </span>
+        {% for tag in related_tags %}
+        <a 
+          href="{% url 'store:search' %}?q={{ tag }}"
+          class="shrink-0 px-3 py-1 rounded-full bg-slate-100 hover:bg-purple-50 hover:text-winni-700 text-slate-700 text-xs font-semibold border border-slate-200 transition"
+        >
+          {{ tag }}
+        </a>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <!-- Results Section -->
+    <div>
+      {% if results %}
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-900">
+            Search Results for "<span class="text-winni-700">{{ query }}</span>"
+          </h2>
+          <span class="text-xs font-bold text-winni-green bg-green-50 px-2.5 py-1 rounded-full border border-green-200">
+            {{ total_count }} Items Found
+          </span>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
+          {% for product in results %}
+            {% include 'components/product_card.html' with product=product %}
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+
+      <!-- Empty Search State -->
+      <div class="bg-white rounded-3xl p-8 sm:p-14 text-center border border-purple-100 shadow-2xs space-y-5">
+        <div class="w-24 h-24 rounded-3xl bg-purple-50 text-winni-700 flex items-center justify-center text-4xl mx-auto shadow-inner">
+          <i class="fa-solid fa-magnifying-glass-chart animate-pulse"></i>
+        </div>
+
+        <div class="space-y-1.5 max-w-md mx-auto">
+          <h3 class="font-heading font-black text-2xl text-slate-900">We couldn't find that.</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            No products matched your search for <strong>"{{ query }}"</strong>. Try searching for "cake", "pizza", "burger", or "decoration".
+          </p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a 
+            href="{% url 'store:product_list' %}"
+            class="bg-winni-700 hover:bg-winni-accent text-white px-7 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-md transition-all active:scale-95 flex items-center gap-2"
+          >
+            <i class="fa-solid fa-shapes"></i>
+            <span>Explore Categories</span>
+          </a>
+
+          <a 
+            href="{% url 'store:category_products' 'cakes' %}"
+            class="bg-slate-100 hover:bg-purple-50 text-slate-800 hover:text-winni-700 px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider border border-slate-200 transition"
+          >
+            🎂 Fresh Cakes
+          </a>
+        </div>
+      </div>
+
+      <!-- Popular Recommendations below empty state -->
+      {% if popular_products %}
+      <div class="mt-10 space-y-4">
+        <h3 class="font-heading font-black text-xl text-slate-900">
+          🔥 Most Popular Right Now in Dehri-on-Sone
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
+          {% for product in popular_products %}
+            {% include 'components/product_card.html' with product=product %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

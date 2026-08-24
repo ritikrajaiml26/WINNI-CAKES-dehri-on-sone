@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Express Checkout | Winni Cakes Fast Delivery{% endblock %}
+
+{% block content %}
+<div 
+  class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8"
+  x-data="{
+    selectedAddressId: 'addr_1',
+    selectedPaymentMethod: 'upi',
+    selectedUpiApp: 'gpay',
+    deliveryInstructions: 'Call on arrival',
+    phoneNumber: '+91 90650 12177',
+    customerName: 'Ritik Raj',
+    newAddressModal: false,
+    orderPlacing: false,
+
+    placeOrder() {
+      this.orderPlacing = true;
+      $store.app.triggerToast('Confirming order with Dehri-on-Sone kitchen...');
+      setTimeout(() => {
+        window.location.href = '{% url 'store:order_confirmed' %}?order_id=WC1024';
+      }, 900);
+    }
+  }"
+>
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <a href="{% url 'store:cart' %}" class="hover:text-winni-700">Cart</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">Express Checkout</span>
+    </nav>
+
+    <!-- Main Checkout Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left Column: Address, Contact, Delivery & Payment -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- =================================================================== -->
+        <!-- 1. DELIVERY ADDRESS SECTION -->
+        <!-- =================================================================== -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-purple-100 text-winni-700 flex items-center justify-center text-sm font-bold">
+                1
+              </div>
+              <h3 class="font-heading font-black text-lg text-slate-900">Select Delivery Address</h3>
+            </div>
+            <button 
+              @click="newAddressModal = true"
+              class="text-xs font-bold text-winni-700 hover:text-winni-accent flex items-center gap-1"
+            >
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>Add New</span>
+            </button>
+          </div>
+
+          <!-- Saved Address Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {% for addr in saved_addresses %}
+            <div 
+              @click="selectedAddressId = '{{ addr.id }}'; $store.app.selectCity('{{ addr.city }}')"
+              :class="{'border-winni-700 bg-purple-50/70 ring-2 ring-purple-300': selectedAddressId === '{{ addr.id }}', 'border-slate-200 hover:border-purple-200 bg-slate-50': selectedAddressId !== '{{ addr.id }}'}"
+              class="p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 flex flex-col justify-between space-y-2 relative"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-xs font-black text-slate-900">
+                  <i class="fa-solid {{ addr.icon }} text-winni-700 text-xs"></i>
+                  <span>{{ addr.type }}</span>
+                </div>
+                <template x-if="selectedAddressId === '{{ addr.id }}'">
+                  <span class="w-5 h-5 rounded-full bg-winni-green text-white flex items-center justify-center text-[10px]">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </template>
+              </div>
+
+              <div class="text-[11px] text-slate-600 leading-tight space-y-0.5">
+                <p class="font-bold text-slate-900">{{ addr.name }}</p>
+                <p>{{ addr.line }}</p>
+                <p class="font-semibold text-winni-700">{{ addr.city }} - {{ addr.pincode }}</p>
+              </div>
+
+              <span class="text-[9px] font-extrabold text-winni-accent bg-white px-2 py-0.5 rounded-md border border-purple-100 inline-block">
+                {{ addr.tag }}
+              </span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- 2. CONTACT & DELIVERY INSTRUCTIONS -->
+        <!-- =================================================================== -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-purple-100 text-winni-700 flex items-center justify-center text-sm font-bold">
+              2
+            </div>
+            <h3 class="font-heading font-black text-lg text-slate-900">Contact & Instructions</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                Recipient Name
+              </label>
+              <input 
+                type="text" 
+                x-model="customerName"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-winni-700"
+              >
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                Phone Number (For Delivery Rider)
+              </label>
+              <input 
+                type="text" 
+                x-model="phoneNumber"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-winni-700"
+              >
+            </div>
+          </div>
+
+          <!-- Quick Delivery Note Chips -->
+          <div>
+            <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2">
+              Rider Instructions
+            </label>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+              <button 
+                type="button"
+                @click="deliveryInstructions = 'Call on arrival'"
+                :class="{'bg-winni-700 text-white': deliveryInstructions === 'Call on arrival', 'bg-slate-100 text-slate-700': deliveryInstructions !== 'Call on arrival'}"
+                class="px-3 py-1.5 rounded-xl transition"
+              >
+                📞 Call on arrival
+              </button>
+              <button 
+                type="button"
+                @click="deliveryInstructions = 'Leave at door / gate'"
+                :class="{'bg-winni-700 text-white': deliveryInstructions === 'Leave at door / gate', 'bg-slate-100 text-slate-700': deliveryInstructions !== 'Leave at door / gate'}"
+                class="px-3 py-1.5 rounded-xl transition"
+              >
+                🚪 Leave at door
+              </button>
+              <button 
+                type="button"
+                @click="deliveryInstructions = 'Don’t ring bell (Baby sleeping)'"
+                :class="{'bg-winni-700 text-white': deliveryInstructions === 'Don’t ring bell (Baby sleeping)', 'bg-slate-100 text-slate-700': deliveryInstructions !== 'Don’t ring bell (Baby sleeping)'}"
+                class="px-3 py-1.5 rounded-xl transition"
+              >
+                🔕 Don’t ring bell
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- 3. PAYMENT METHOD SELECTION -->
+        <!-- =================================================================== -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-purple-100 text-winni-700 flex items-center justify-center text-sm font-bold">
+                3
+              </div>
+              <h3 class="font-heading font-black text-lg text-slate-900">Payment Option</h3>
+            </div>
+            <span class="text-xs font-bold text-green-600 flex items-center gap-1">
+              <i class="fa-solid fa-lock text-[10px]"></i> 100% Secure
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            
+            <!-- UPI Option -->
+            <div 
+              @click="selectedPaymentMethod = 'upi'"
+              :class="{'border-winni-700 bg-purple-50/70 ring-2 ring-purple-300': selectedPaymentMethod === 'upi', 'border-slate-200 bg-white': selectedPaymentMethod !== 'upi'}"
+              class="p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col space-y-3"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-purple-100 text-winni-700 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm text-slate-900">UPI Instant Payment</h4>
+                    <p class="text-[11px] text-slate-500">Google Pay, PhonePe, Paytm, BHIM</p>
+                  </div>
+                </div>
+                <span class="text-xs font-extrabold text-winni-green bg-green-50 px-2 py-0.5 rounded">FASTEST</span>
+              </div>
+
+              <!-- UPI App Radios -->
+              <div x-show="selectedPaymentMethod === 'upi'" class="pt-2 border-t border-purple-100 flex flex-wrap gap-2">
+                <button 
+                  type="button"
+                  @click.stop="selectedUpiApp = 'gpay'"
+                  :class="{'bg-winni-700 text-white font-black': selectedUpiApp === 'gpay', 'bg-white text-slate-700 border border-slate-200': selectedUpiApp !== 'gpay'}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                >
+                  🟢 Google Pay
+                </button>
+                <button 
+                  type="button"
+                  @click.stop="selectedUpiApp = 'phonepe'"
+                  :class="{'bg-winni-700 text-white font-black': selectedUpiApp === 'phonepe', 'bg-white text-slate-700 border border-slate-200': selectedUpiApp !== 'phonepe'}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                >
+                  🟣 PhonePe
+                </button>
+                <button 
+                  type="button"
+                  @click.stop="selectedUpiApp = 'paytm'"
+                  :class="{'bg-winni-700 text-white font-black': selectedUpiApp === 'paytm', 'bg-white text-slate-700 border border-slate-200': selectedUpiApp !== 'paytm'}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                >
+                  🔵 Paytm
+                </button>
+              </div>
+            </div>
+
+            <!-- Cash On Delivery Option -->
+            <div 
+              @click="selectedPaymentMethod = 'cod'"
+              :class="{'border-winni-700 bg-purple-50/70 ring-2 ring-purple-300': selectedPaymentMethod === 'cod', 'border-slate-200 bg-white': selectedPaymentMethod !== 'cod'}"
+              class="p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Cash on Delivery (COD)</h4>
+                  <p class="text-[11px] text-slate-500">Pay cash or UPI upon doorstep cake handover</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-slate-400">Available</span>
+            </div>
+
+            <!-- Credit / Debit Card -->
+            <div 
+              @click="selectedPaymentMethod = 'card'"
+              :class="{'border-winni-700 bg-purple-50/70 ring-2 ring-purple-300': selectedPaymentMethod === 'card', 'border-slate-200 bg-white': selectedPaymentMethod !== 'card'}"
+              class="p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Credit / Debit Card</h4>
+                  <p class="text-[11px] text-slate-500">Visa, MasterCard, RuPay</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Order Review Summary -->
+      <div class="lg:col-span-4 space-y-5 sticky top-28">
+        
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+          <h4 class="font-heading font-black text-base text-slate-900 pb-2 border-b border-slate-100">
+            Order Review
+          </h4>
+
+          <!-- Items Overview in Checkout -->
+          <div class="space-y-3 max-h-56 overflow-y-auto pr-1">
+            <template x-for="item in $store.app.cartItems" :key="item.id">
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2 truncate">
+                  <span class="veg-symbol"><span class="veg-symbol-dot"></span></span>
+                  <span class="font-bold text-slate-900 truncate" x-text="`${item.qty}x ${item.name}`"></span>
+                </div>
+                <span class="font-black text-slate-900 ml-2" x-text="`₹${item.price * item.qty}`"></span>
+              </div>
+            </template>
+            <template x-if="$store.app.cartCount === 0">
+              <div class="text-xs text-slate-500 italic">Demo sample: Signature Oreo Truffle Cake (₹499)</div>
+            </template>
+          </div>
+
+          <!-- Bill breakdown -->
+          <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+            <div class="flex justify-between">
+              <span>Item Total</span>
+              <span class="font-bold text-slate-900" x-text="`₹${$store.app.cartSubtotal > 0 ? $store.app.cartSubtotal : 499}`"></span>
+            </div>
+            <div class="flex justify-between">
+              <span>Delivery Charge</span>
+              <span class="text-winni-green font-bold">FREE (Unlocked)</span>
+            </div>
+            <div class="flex justify-between">
+              <span>100% Eggless Packing & Seal</span>
+              <span class="text-winni-green font-bold">FREE</span>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex justify-between font-heading font-black text-base text-slate-900">
+              <span>To Pay</span>
+              <span class="text-winni-700 text-xl" x-text="`₹${$store.app.cartSubtotal > 0 ? $store.app.cartSubtotal : 499}`"></span>
+            </div>
+          </div>
+
+          <!-- Place Order Button -->
+          <button 
+            @click="placeOrder()"
+            :disabled="orderPlacing"
+            class="w-full bg-winni-gradient hover:opacity-95 text-white py-4 px-4 rounded-2xl font-heading font-black text-sm uppercase tracking-wider shadow-winni-glow hover:shadow-winni-hover transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <template x-if="!orderPlacing">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-bolt-lightning text-yellow-300"></i>
+                <span x-text="`PLACE ORDER • ₹${$store.app.cartSubtotal > 0 ? $store.app.cartSubtotal : 499}`"></span>
+              </span>
+            </template>
+            <template x-if="orderPlacing">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-notch fa-spin text-white"></i>
+                <span>Confirming Celebration...</span>
+              </span>
+            </template>
+          </button>
+
+          <p class="text-[10px] text-center text-slate-500 font-semibold">
+            ⚡ Prepared fresh at Dehri-on-Sone live kitchen.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

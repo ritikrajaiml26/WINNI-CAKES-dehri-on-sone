@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Help & Customer Support | Winni Cakes{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8">
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">Help & Support</span>
+    </nav>
+
+    <!-- Support Header -->
+    <div class="bg-gradient-to-r from-winni-900 via-winni-700 to-winni-accent text-white rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-3 relative overflow-hidden">
+      <div class="w-16 h-16 rounded-3xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl mx-auto border border-white/40 shadow-md">
+        <i class="fa-solid fa-headset"></i>
+      </div>
+      <h1 class="font-heading font-black text-2xl sm:text-4xl tracking-tight">
+        Need Help with Your Celebration?
+      </h1>
+      <p class="text-xs sm:text-sm text-pink-100 font-medium max-w-md mx-auto">
+        Our local store support desk at Dehri-on-Sone is ready to assist with orders, live delivery, and custom cake inquiries.
+      </p>
+
+      <!-- Instant Contact Action Buttons -->
+      <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+        <a 
+          href="tel:+919065012177" 
+          class="bg-white hover:bg-yellow-300 text-slate-950 px-6 py-3.5 rounded-2xl font-heading font-black text-xs uppercase tracking-wider shadow-lg transition active:scale-95 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-phone text-winni-700 text-sm"></i>
+          <span>CALL +91 90650 12177</span>
+        </a>
+
+        <a 
+          href="https://wa.me/919065012177?text=Hi%20Winni%20Cakes%20Dehri,%20I%20need%20help%20with%20my%20celebration%20order" 
+          target="_blank"
+          class="bg-green-500 hover:bg-green-600 text-white px-6 py-3.5 rounded-2xl font-heading font-black text-xs uppercase tracking-wider shadow-lg transition active:scale-95 flex items-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>WHATSAPP SUPPORT</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ & Assistance Options -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">10-Minute Delivery Queries</h3>
+            <p class="text-[11px] text-slate-500">Dehri-on-Sone, Sasaram & Aurangabad</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Orders are prepared live upon placement and dispatched with our dedicated local riders for rapid 10-20 min handover.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 text-winni-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">Custom 3D & Tier Cakes</h3>
+            <p class="text-[11px] text-slate-500">Milestone anniversaries & designer themes</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Need a specific theme or multi-tier cake? Send photo references directly on WhatsApp to <a href="https://wa.me/919065012177" class="text-winni-700 font-bold underline">+91 90650 12177</a> for instant chef consultation.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">100% Eggless Pure Veg Guarantee</h3>
+            <p class="text-[11px] text-slate-500">Certified vegetarian live kitchen</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Every cake, pastry, pizza, and bakery snack is prepared using 100% pure vegetarian, eggless ingredients.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pink-100 text-winni-accent flex items-center justify-center text-lg">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">Dine-in Cafe & Celebrations</h3>
+            <p class="text-[11px] text-slate-500">Station Road, Dehri-on-Sone</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Visit our flagship store and cafe for birthday party seatings, dine-in pizzas, and instant takeout.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Store Location & Hours -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-600">
+      <div class="space-y-1">
+        <strong class="font-heading font-black text-slate-900 text-sm block">Winni Cakes & More (Dehri Branch)</strong>
+        <p>Station Road / Cinema Hall Chauraha, Dehri-on-Sone, Bihar</p>
+        <p class="text-winni-700 font-bold">Open Daily: 8:00 AM – 11:00 PM</p>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <a 
+          href="tel:+919065012177" 
+          class="bg-winni-700 text-white px-4 py-2.5 rounded-xl font-bold transition shadow"
+        >
+          Call Desk
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

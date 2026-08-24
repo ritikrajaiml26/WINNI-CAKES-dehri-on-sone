@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Celebration Cart | Winni Cakes Fast Delivery{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-4 sm:py-8">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+      <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span class="text-winni-700 font-bold">Shopping Cart</span>
+    </nav>
+
+    <!-- Empty Cart State -->
+    <template x-if="$store.app.cartCount === 0">
+      <div class="bg-white rounded-3xl p-8 sm:p-14 text-center border border-purple-100 shadow-2xs space-y-5 max-w-xl mx-auto">
+        <div class="w-24 h-24 rounded-3xl bg-purple-50 text-winni-700 flex items-center justify-center text-4xl mx-auto shadow-inner">
+          <i class="fa-solid fa-cake-candles animate-bounce"></i>
+        </div>
+        <div class="space-y-1.5">
+          <h2 class="font-heading font-black text-2xl text-slate-900">Your cart is waiting 🎂</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium max-w-xs mx-auto">
+            Add something delicious or festive from our live bakery ovens in Dehri-on-Sone.
+          </p>
+        </div>
+        <div class="pt-2">
+          <a 
+            href="{% url 'store:product_list' %}" 
+            class="inline-flex items-center gap-2 bg-winni-700 hover:bg-winni-accent text-white px-8 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-md transition-all active:scale-95"
+          >
+            <i class="fa-solid fa-shapes"></i>
+            <span>EXPLORE PRODUCTS</span>
+          </a>
+        </div>
+      </div>
+    </template>
+
+    <!-- Active Cart View (Items in Cart) -->
+    <template x-if="$store.app.cartCount > 0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Cart Items & Upsells -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Delivery ETA Strip -->
+          <div class="p-4 bg-white rounded-2xl border border-purple-100 shadow-2xs flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-bolt text-amber-500"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">
+                  ⚡ <span x-text="$store.app.deliveryTimeEstimate"></span> Fast Delivery
+                </h4>
+                <p class="text-[11px] text-slate-500">
+                  Delivering fresh from Dehri station hub to <span class="font-bold text-slate-800" x-text="$store.app.selectedCity"></span>
+                </p>
+              </div>
+            </div>
+            <button 
+              @click="$store.app.locationModalOpen = true"
+              class="text-xs font-bold text-winni-700 hover:underline shrink-0"
+            >
+              Change
+            </button>
+          </div>
+
+          <!-- Free Delivery Progress Bar -->
+          <div class="p-4 bg-white rounded-2xl border border-purple-100 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <template x-if="$store.app.freeDeliveryRemaining > 0">
+                <span class="text-winni-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-truck-fast text-winni-accent"></i>
+                  Add ₹<span x-text="$store.app.freeDeliveryRemaining"></span> more to unlock <strong>FREE Fast Delivery!</strong>
+                </span>
+              </template>
+              <template x-if="$store.app.freeDeliveryRemaining === 0">
+                <span class="text-winni-green flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <strong>Yay! You unlocked FREE Fast Delivery!</strong>
+                </span>
+              </template>
+            </div>
+            <div class="w-full h-2.5 bg-purple-100 rounded-full overflow-hidden">
+              <div 
+                class="h-full bg-gradient-to-r from-winni-700 to-winni-accent transition-all duration-500 rounded-full"
+                :style="`width: ${Math.min(100, ($store.app.cartSubtotal / $store.app.freeDeliveryThreshold) * 100)}%`"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Cart Items Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 class="font-heading font-black text-lg text-slate-900" x-text="`Order Items (${$store.app.cartCount})`"></h3>
+              <button 
+                @click="$store.app.clearCart(); $store.app.triggerToast('Cart cleared')"
+                class="text-xs font-bold text-red-500 hover:underline"
+              >
+                Clear Cart
+              </button>
+            </div>
+
+            <!-- Items List -->
+            <div class="space-y-4 divide-y divide-slate-100">
+              <template x-for="item in $store.app.cartItems" :key="item.id">
+                <div class="pt-4 first:pt-0 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 sm:gap-4">
+                    <img 
+                      :src="'/static/' + item.image" 
+                      :alt="item.name" 
+                      class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-purple-50 shadow-2xs shrink-0"
+                    >
+                    <div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="veg-symbol"><span class="veg-symbol-dot"></span></span>
+                        <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-1" x-text="item.name"></h4>
+                      </div>
+                      <span class="text-[11px] text-slate-500 font-medium block mt-0.5" x-text="item.weight"></span>
+                      <div class="text-xs sm:text-sm font-black text-slate-900 mt-1" x-text="`₹${item.price}`"></div>
+                    </div>
+                  </div>
+
+                  <!-- Quantity Stepper -->
+                  <div class="flex items-center bg-winni-green text-white rounded-xl shadow-xs overflow-hidden shrink-0 font-bold text-xs">
+                    <button 
+                      @click="$store.app.removeItem(item.id)" 
+                      class="w-7 h-8 flex items-center justify-center hover:bg-black/20 transition active:scale-90"
+                    >
+                      <i class="fa-solid fa-minus text-[10px]"></i>
+                    </button>
+                    <span class="px-2.5 font-black text-xs" x-text="item.qty"></span>
+                    <button 
+                      @click="$store.app.addItem(item)" 
+                      class="w-7 h-8 flex items-center justify-center hover:bg-black/20 transition active:scale-90"
+                    >
+                      <i class="fa-solid fa-plus text-[10px]"></i>
+                    </button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Celebration Upsell Recommendation Row -->
+          {% if upsell_addons %}
+          <div class="bg-white rounded-3xl p-5 border border-purple-100 shadow-2xs space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">✨</span>
+                <h4 class="font-heading font-black text-sm sm:text-base text-slate-900">
+                  Complete Your Celebration
+                </h4>
+              </div>
+              <span class="text-[10px] font-bold text-winni-accent uppercase">Instant Add-ons</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {% for add in upsell_addons %}
+              <div class="p-2.5 bg-slate-50 rounded-2xl border border-slate-200 text-center flex flex-col justify-between space-y-2">
+                <img src="{% static add.image %}" alt="{{ add.name }}" class="w-full aspect-square rounded-xl object-cover">
+                <div>
+                  <h5 class="font-bold text-[11px] text-slate-900 line-clamp-1 leading-tight">{{ add.name }}</h5>
+                  <span class="text-xs font-black text-slate-900 block mt-0.5">₹{{ add.price }}</span>
+                </div>
+                <button 
+                  @click="$store.app.addItem({ id: '{{ add.id }}', name: '{{ add.name|escapejs }}', price: {{ add.price }}, mrp: {{ add.mrp|default:add.price }}, image: '{{ add.image }}', weight: '{{ add.weight|default:'Party Addon' }}' })"
+                  class="w-full bg-white hover:bg-winni-50 text-winni-green border border-winni-green py-1 rounded-xl text-[10px] font-black uppercase transition active:scale-95"
+                >
+                  + ADD
+                </button>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+        </div>
+
+        <!-- Right: Bill Summary & Sticky Checkout Box -->
+        <div class="lg:col-span-4 space-y-5 sticky top-28">
+          
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-purple-100 shadow-2xs space-y-4">
+            <h4 class="font-heading font-black text-base text-slate-900 pb-2 border-b border-slate-100">
+              Bill Summary
+            </h4>
+
+            <div class="space-y-2.5 text-xs text-slate-600">
+              <div class="flex justify-between">
+                <span>Item Subtotal</span>
+                <span class="font-bold text-slate-900" x-text="`₹${$store.app.cartSubtotal}`"></span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="flex items-center gap-1">
+                  <span>Delivery Partner Fee</span>
+                  <i class="fa-solid fa-bolt text-yellow-500 text-[10px]"></i>
+                </span>
+                <span 
+                  :class="$store.app.freeDeliveryRemaining === 0 ? 'text-winni-green font-bold' : 'text-slate-900 font-bold'"
+                  x-text="$store.app.freeDeliveryRemaining === 0 ? 'FREE' : '₹25'"
+                ></span>
+              </div>
+
+              <div class="flex justify-between">
+                <span>100% Eggless Packaging & Safety Seal</span>
+                <span class="text-winni-green font-bold">FREE</span>
+              </div>
+
+              <div class="flex justify-between">
+                <span>Birthday Candles & Knife</span>
+                <span class="text-winni-green font-bold">FREE</span>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex justify-between font-heading font-black text-base text-slate-900">
+                <span>Grand Total</span>
+                <span class="text-winni-700 text-xl" x-text="`₹${$store.app.cartSubtotal + ($store.app.freeDeliveryRemaining === 0 ? 0 : 25)}`"></span>
+              </div>
+            </div>
+
+            <!-- Proceed to Checkout Button -->
+            <a 
+              href="{% url 'store:checkout' %}"
+              class="w-full bg-winni-gradient hover:opacity-95 text-white py-4 px-4 rounded-2xl font-heading font-black text-sm uppercase tracking-wider flex items-center justify-between shadow-winni-glow hover:shadow-winni-hover transition-all active:scale-95"
+            >
+              <div class="flex flex-col text-left">
+                <span class="text-[10px] uppercase text-pink-200">Checkout Now</span>
+                <span class="text-sm font-black" x-text="`₹${$store.app.cartSubtotal + ($store.app.freeDeliveryRemaining === 0 ? 0 : 25)} TOTAL`"></span>
+              </div>
+              <div class="flex items-center gap-1.5 bg-white text-winni-700 px-3 py-1.5 rounded-xl font-bold text-xs">
+                <span>Proceed</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </div>
+            </a>
+
+            <!-- Guarantee Strip -->
+            <div class="text-[10px] text-slate-500 flex items-center justify-center gap-2 pt-1 font-semibold">
+              <i class="fa-solid fa-shield-halved text-winni-green"></i>
+              <span>100% Safe Delivery & Pure Veg Assurance</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </template>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  {% if active_category %}{{ active_category.name }} | Winni Cakes Fast Delivery{% else %}All Celebration Products | Winni Cakes Dehri{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="bg-[#F8F9FB] min-h-screen py-4 sm:py-6" x-data="{ mobileFilterOpen: false, selectedPriceMax: 2000, vegOnlyFilter: false }">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+    
+    <!-- ========================================================================= -->
+    <!-- 1. CATEGORY NAVIGATION BAR (Desktop Horizontal Tabs / Mobile Swiper) -->
+    <!-- ========================================================================= -->
+    <div class="bg-white rounded-2xl p-2 sm:p-3 border border-purple-100/80 shadow-2xs">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        
+        <!-- All Products Tab -->
+        <a 
+          href="{% url 'store:product_list' %}"
+          class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all {% if not active_category %}bg-winni-700 text-white shadow-md{% else %}bg-slate-50 text-slate-700 hover:bg-purple-50 hover:text-winni-700 border border-slate-200{% endif %}"
+        >
+          <span>✨</span>
+          <span>All Products</span>
+        </a>
+
+        <!-- Category Tabs -->
+        {% for cat in categories %}
+        <a 
+          href="{% url 'store:category_products' cat.slug %}"
+          class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all {% if active_category.slug == cat.slug %}bg-winni-700 text-white shadow-md{% else %}bg-slate-50 text-slate-700 hover:bg-purple-50 hover:text-winni-700 border border-slate-200{% endif %}"
+        >
+          <span>{{ cat.icon }}</span>
+          <span>{{ cat.name }}</span>
+          <span class="text-[10px] {% if active_category.slug == cat.slug %}bg-white/20 text-white{% else %}bg-purple-100 text-winni-700{% endif %} px-1.5 py-0.2 rounded-full font-black">
+            {{ cat.count }}
+          </span>
+        </a>
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 2. PLP HEADER (Title, Subtitle, Product Count & Sort) -->
+    <!-- ========================================================================= -->
+    <div class="bg-white rounded-3xl p-4 sm:p-6 border border-purple-100 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <div>
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-1">
+          <a href="{% url 'store:home' %}" class="hover:text-winni-700">Home</a>
+          <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          <a href="{% url 'store:product_list' %}" class="hover:text-winni-700">Catalog</a>
+          {% if active_category %}
+          <i class="fa-solid fa-chevron-right text-[9px]"></i>
+          <span class="text-winni-700 font-bold">{{ active_category.name }}</span>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+            {% if active_category %}{{ active_category.name }}{% else %}All Celebration Treats{% endif %}
+          </h1>
+          <span class="bg-purple-100 text-winni-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+            {{ total_count }} Products
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+          {% if active_category %}{{ active_category.subtitle }}{% else %}Fresh 100% Eggless cakes, hot food & party supplies delivered in 10 minutes.{% endif %}
+        </p>
+      </div>
+
+      <!-- Sort & Mobile Filter Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0 self-start md:self-center">
+        
+        <!-- Mobile Filter Button (Visible only on mobile) -->
+        <button 
+          @click="mobileFilterOpen = true"
+          class="md:hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-purple-50 text-winni-700 font-bold text-xs border border-purple-200"
+        >
+          <i class="fa-solid fa-sliders text-xs"></i>
+          <span>Filters</span>
+        </button>
+
+        <!-- Sort Dropdown Form -->
+        <form method="GET" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <i class="fa-solid fa-arrow-down-short-wide text-xs text-slate-400"></i>
+          <span class="text-xs font-bold text-slate-600 hidden sm:inline">Sort by:</span>
+          
+          {% if request.GET.subcat %}<input type="hidden" name="subcat" value="{{ request.GET.subcat }}">{% endif %}
+          {% if request.GET.veg %}<input type="hidden" name="veg" value="{{ request.GET.veg }}">{% endif %}
+          {% if request.GET.rating %}<input type="hidden" name="rating" value="{{ request.GET.rating }}">{% endif %}
+
+          <select 
+            name="sort" 
+            onchange="this.form.submit()" 
+            class="bg-transparent text-xs font-black text-slate-900 outline-none cursor-pointer"
+          >
+            <option value="popular" {% if current_sort == 'popular' %}selected{% endif %}>Popular / Featured</option>
+            <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+            <option value="rating" {% if current_sort == 'rating' %}selected{% endif %}>Highest Rated ⭐</option>
+            <option value="reviews" {% if current_sort == 'reviews' %}selected{% endif %}>Most Reviewed</option>
+          </select>
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 3. SUBCATEGORY PILLS STRIP (If Category Selected) -->
+    <!-- ========================================================================= -->
+    {% if active_category and active_category.subcategories %}
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+      <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider shrink-0 mr-1 hidden sm:inline">
+        Quick Filter:
+      </span>
+      {% for sub in active_category.subcategories %}
+      <a 
+        href="?subcat={{ sub }}"
+        class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all {% if current_subcat == sub or not current_subcat and forloop.first %}bg-winni-accent text-white shadow-xs{% else %}bg-white text-slate-700 hover:bg-pink-50 border border-slate-200{% endif %}"
+      >
+        {{ sub }}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ========================================================================= -->
+    <!-- 4. MAIN CONTENT LAYOUT (Sidebar Filters + Products Grid) -->
+    <!-- ========================================================================= -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      
+      <!-- Desktop Filter Sidebar (Left Column) -->
+      <aside class="hidden md:block md:col-span-3 bg-white rounded-3xl p-5 border border-purple-100 shadow-2xs space-y-6 sticky top-28">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2 font-heading font-black text-slate-900 text-sm">
+            <i class="fa-solid fa-sliders text-winni-700"></i>
+            <span>Refine Search</span>
+          </div>
+          <a href="{% if active_category %}{% url 'store:category_products' active_category.slug %}{% else %}{% url 'store:product_list' %}{% endif %}" class="text-[11px] font-bold text-winni-accent hover:underline">
+            Reset
+          </a>
+        </div>
+
+        <!-- 100% Eggless Pure Veg Toggle -->
+        <div class="p-3 bg-green-50/70 rounded-2xl border border-green-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="veg-symbol"><span class="veg-symbol-dot"></span></span>
+            <div>
+              <strong class="text-xs font-black text-slate-900 block">100% Eggless Only</strong>
+              <span class="text-[10px] text-green-700 font-bold">Pure Vegetarian</span>
+            </div>
+          </div>
+          <a 
+            href="?veg={% if request.GET.veg == '1' %}0{% else %}1{% endif %}"
+            class="w-10 h-6 rounded-full transition-colors relative flex items-center p-0.5 {% if request.GET.veg == '1' %}bg-winni-green justify-end{% else %}bg-slate-300 justify-start{% endif %}"
+          >
+            <span class="w-5 h-5 rounded-full bg-white shadow-md"></span>
+          </a>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="space-y-2.5">
+          <label class="text-xs font-black text-slate-900 uppercase tracking-wider block">
+            Max Price (₹)
+          </label>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-xs font-bold">
+            <a href="?max_price=499" class="p-2 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 text-slate-700 hover:text-winni-700">
+              Under ₹499
+            </a>
+            <a href="?max_price=999" class="p-2 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 text-slate-700 hover:text-winni-700">
+              Under ₹999
+            </a>
+            <a href="?max_price=1999" class="p-2 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 text-slate-700 hover:text-winni-700">
+              ₹1000+
+            </a>
+          </div>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-900 uppercase tracking-wider block">
+            Customer Rating
+          </label>
+          <div class="space-y-1.5 text-xs font-semibold text-slate-700">
+            <a href="?rating=4.8" class="flex items-center justify-between p-2 rounded-xl hover:bg-purple-50 transition">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <span>4.8 & above</span>
+              </span>
+              <span class="text-[11px] text-slate-400">⭐⭐⭐⭐⭐</span>
+            </a>
+            <a href="?rating=4.5" class="flex items-center justify-between p-2 rounded-xl hover:bg-purple-50 transition">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <span>4.5 & above</span>
+              </span>
+              <span class="text-[11px] text-slate-400">⭐⭐⭐⭐</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Fast Delivery Assurance Card -->
+        <div class="p-3.5 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-100 text-xs space-y-1.5">
+          <div class="flex items-center gap-1.5 text-winni-700 font-extrabold">
+            <i class="fa-solid fa-bolt-lightning text-yellow-500"></i>
+            <span>⚡ 10 MIN EXPRESS GUARANTEE</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed font-medium">
+            All orders prepared live at Dehri-on-Sone hub for rapid delivery in Sasaram & Aurangabad.
+          </p>
+        </div>
+
+      </aside>
+
+      <!-- Products Grid Area (Right Column) -->
+      <main class="md:col-span-9">
+        
+        <!-- Products Grid (2 cols on mobile / 3-4 cols on desktop) -->
+        {% if products %}
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+          {% for product in products %}
+            {% include 'components/product_card.html' with product=product %}
+          {% endfor %}
+        </div>
+        {% else %}
+        
+        <!-- Empty State When No Products Match Filters -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 text-center border border-purple-100 shadow-2xs space-y-4">
+          <div class="w-20 h-20 rounded-3xl bg-purple-100/70 text-winni-700 flex items-center justify-center text-4xl mx-auto">
+            <i class="fa-solid fa-cake-candles"></i>
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-heading font-black text-xl text-slate-900">No matching treats found</h3>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto">
+              We couldn't find items matching your active filter criteria. Try resetting filters to explore our full freshly baked catalog.
+            </p>
+          </div>
+          <div class="pt-2">
+            <a 
+              href="{% url 'store:product_list' %}" 
+              class="inline-flex items-center gap-2 bg-winni-700 hover:bg-winni-accent text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow transition-all active:scale-95"
+            >
+              <span>View All Products</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+        {% endif %}
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MOBILE BOTTOM SHEET FILTER MODAL -->
+  <!-- ========================================================================= -->
+  <div 
+    x-show="mobileFilterOpen"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-sm flex justify-center items-end md:hidden"
+    style="display: none;"
+  >
+    <div class="fixed inset-0" @click="mobileFilterOpen = false"></div>
+
+    <div 
+      x-show="mobileFilterOpen"
+      x-transition:enter="transition ease-out duration-300 transform"
+      x-transition:enter-start="translate-y-full"
+      x-transition:enter-end="translate-y-0"
+      x-transition:leave="transition ease-in duration-200 transform"
+      x-transition:leave-start="translate-y-0"
+      x-transition:leave-end="translate-y-full"
+      class="relative w-full bg-white rounded-t-3xl shadow-2xl p-5 z-10 space-y-4 max-h-[80vh] overflow-y-auto"
+    >
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h4 class="font-heading font-black text-slate-900 text-base">Filter & Refine</h4>
+        <button @click="mobileFilterOpen = false" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Eggless Filter -->
+      <a 
+        href="?veg={% if request.GET.veg == '1' %}0{% else %}1{% endif %}"
+        class="p-3 bg-green-50 rounded-2xl border border-green-200 flex items-center justify-between"
+      >
+        <span class="flex items-center gap-2 text-xs font-bold text-slate-900">
+          <span class="veg-symbol"><span class="veg-symbol-dot"></span></span>
+          <span>100% Eggless Pure Veg Only</span>
+        </span>
+        <span class="text-xs font-black text-winni-green">{% if request.GET.veg == '1' %}ACTIVE ✓{% else %}ENABLE{% endif %}</span>
+      </a>
+
+      <!-- Quick Prices -->
+      <div class="space-y-2">
+        <span class="text-xs font-extrabold text-slate-500 uppercase">Price Filters</span>
+        <div class="grid grid-cols-3 gap-2 text-xs text-center font-bold">
+          <a href="?max_price=499" class="p-2 rounded-xl bg-slate-100">Under ₹499</a>
+          <a href="?max_price=999" class="p-2 rounded-xl bg-slate-100">Under ₹999</a>
+          <a href="?max_price=1999" class="p-2 rounded-xl bg-slate-100">₹1000+</a>
+        </div>
+      </div>
+
+      <button 
+        @click="mobileFilterOpen = false"
+        class="w-full bg-winni-700 text-white font-black py-3 rounded-2xl text-xs uppercase tracking-wider shadow-md"
+      >
+        Apply & Show {{ total_count }} Products
+      </button>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

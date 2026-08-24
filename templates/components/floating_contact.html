@@ -1,0 +1,67 @@
+{% load static %}
+<!-- Floating WhatsApp & Phone Contact Widget -->
+<div 
+  class="fixed bottom-20 md:bottom-8 right-4 z-30 flex flex-col items-end gap-2.5 select-none"
+  x-data="{ contactMenuOpen: false }"
+>
+  <!-- Expanded Menu -->
+  <div 
+    x-show="contactMenuOpen"
+    x-transition:enter="transition ease-out duration-200 transform"
+    x-transition:enter-start="translate-y-4 opacity-0 scale-95"
+    x-transition:enter-end="translate-y-0 opacity-100 scale-100"
+    x-transition:leave="transition ease-in duration-150 transform"
+    x-transition:leave-start="translate-y-0 opacity-100 scale-100"
+    x-transition:leave-end="translate-y-4 opacity-0 scale-95"
+    class="bg-white rounded-2xl p-3 shadow-2xl border border-purple-100 space-y-2 mb-1 w-52"
+    style="display: none;"
+  >
+    <div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider px-1">
+      Direct Store Help
+    </div>
+
+    <!-- WhatsApp Option -->
+    <a 
+      href="https://wa.me/919065012177?text=Hi%20Winni%20Cakes%20Dehri,%20I%20have%20an%20inquiry" 
+      target="_blank"
+      class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-green-50 text-slate-700 hover:text-green-700 text-xs font-bold transition"
+    >
+      <div class="w-7 h-7 rounded-lg bg-green-500 text-white flex items-center justify-center text-sm shadow-xs">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <span>WhatsApp Us</span>
+    </a>
+
+    <!-- Direct Call Option -->
+    <a 
+      href="tel:+919065012177" 
+      class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50 text-slate-700 hover:text-winni-700 text-xs font-bold transition"
+    >
+      <div class="w-7 h-7 rounded-lg bg-winni-700 text-white flex items-center justify-center text-xs shadow-xs">
+        <i class="fa-solid fa-phone"></i>
+      </div>
+      <span>+91 90650 12177</span>
+    </a>
+
+    <!-- Support Page Link -->
+    <a 
+      href="{% url 'store:support' %}" 
+      class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-900 text-xs font-medium transition"
+    >
+      <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs">
+        <i class="fa-solid fa-circle-question"></i>
+      </div>
+      <span>Help Center</span>
+    </a>
+  </div>
+
+  <!-- Main Floating Toggle Trigger Button -->
+  <button 
+    @click="contactMenuOpen = !contactMenuOpen"
+    class="w-12 h-12 rounded-full bg-gradient-to-tr from-green-600 to-emerald-400 text-white flex items-center justify-center text-xl shadow-xl shadow-green-600/30 hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white cursor-pointer"
+    title="Need Help? Chat on WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp" x-show="!contactMenuOpen"></i>
+    <i class="fa-solid fa-xmark text-base" x-show="contactMenuOpen" style="display: none;"></i>
+  </button>
+</div>

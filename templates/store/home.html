@@ -1,0 +1,360 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Winni Cakes & More | 10 Min Fast Delivery in Dehri, Sasaram & Aurangabad{% endblock %}
+
+{% block content %}
+<div class="space-y-6 sm:space-y-12 pb-10 overflow-hidden">
+
+  <!-- ========================================================================= -->
+  <!-- 1. MOBILE STORY HIGHLIGHT RINGS (INSTAGRAM / APP CELEBRATION STORIES) -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-1">
+    <div class="flex items-center gap-3.5 sm:gap-6 overflow-x-auto no-scrollbar py-2 px-1">
+      
+      <!-- Story 1: Bestsellers -->
+      <a href="{% url 'store:category_products' 'cakes' %}" class="flex flex-col items-center shrink-0 space-y-1 group active:scale-95 transition">
+        <div class="story-ring">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white bg-white shadow-xs">
+            <img src="{% static 'images/products/oreo_drip_cake.png' %}" alt="Bestsellers" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+          </div>
+        </div>
+        <span class="text-[10px] sm:text-xs font-bold text-slate-800 tracking-tight">Bestsellers</span>
+      </a>
+
+      <!-- Story 2: 3D Marvel -->
+      <a href="{% url 'store:category_products' 'theme-cakes' %}" class="flex flex-col items-center shrink-0 space-y-1 group active:scale-95 transition">
+        <div class="story-ring">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white bg-white shadow-xs">
+            <img src="{% static 'images/products/spiderman_theme_cake.png' %}" alt="3D Themes" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+          </div>
+        </div>
+        <span class="text-[10px] sm:text-xs font-bold text-slate-800 tracking-tight">3D Themes</span>
+      </a>
+
+      <!-- Story 3: Anniversary -->
+      <a href="{% url 'store:category_products' 'theme-cakes' %}" class="flex flex-col items-center shrink-0 space-y-1 group active:scale-95 transition">
+        <div class="story-ring">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white bg-white shadow-xs">
+            <img src="{% static 'images/products/anniversary_calendar_cake.png' %}" alt="Anniversary" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+          </div>
+        </div>
+        <span class="text-[10px] sm:text-xs font-bold text-slate-800 tracking-tight">Anniversary</span>
+      </a>
+
+      <!-- Story 4: Cupcakes -->
+      <a href="{% url 'store:category_products' 'cupcakes-bakery' %}" class="flex flex-col items-center shrink-0 space-y-1 group active:scale-95 transition">
+        <div class="story-ring">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white bg-white shadow-xs">
+            <img src="{% static 'images/products/redvelvet_cupcakes.png' %}" alt="Cupcakes" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+          </div>
+        </div>
+        <span class="text-[10px] sm:text-xs font-bold text-slate-800 tracking-tight">Cupcakes</span>
+      </a>
+
+      <!-- Story 5: 2-Tier Grand -->
+      <a href="{% url 'store:category_products' 'theme-cakes' %}" class="flex flex-col items-center shrink-0 space-y-1 group active:scale-95 transition">
+        <div class="story-ring">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white bg-white shadow-xs">
+            <img src="{% static 'images/products/pink_bow_2tier_cake.png' %}" alt="2-Tier Cakes" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+          </div>
+        </div>
+        <span class="text-[10px] sm:text-xs font-bold text-slate-800 tracking-tight">2-Tier</span>
+      </a>
+
+      <!-- Story 6: Winni Cafe -->
+      <a href="tel:+919065012177" class="flex flex-col items-center shrink-0 space-y-1 group active:scale-95 transition">
+        <div class="story-ring">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white bg-white shadow-xs">
+            <img src="{% static 'images/store/storefront_facade.png' %}" alt="Dehri Cafe" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+          </div>
+        </div>
+        <span class="text-[10px] sm:text-xs font-bold text-slate-800 tracking-tight">Dehri Cafe</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 2. LUXURY HERO COMPOSITION -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="relative rounded-3xl bg-gradient-to-r from-slate-950 via-winni-royal to-winni-accent text-white p-5 sm:p-10 overflow-hidden shadow-2xl border border-purple-900/40">
+      
+      <!-- Backlight orbs -->
+      <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-pink-500/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-purple-500/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl space-y-3 sm:space-y-4 text-left">
+        
+        <!-- Shop Name & Address Header -->
+        <div class="space-y-1 pb-0.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-heading font-black text-sm sm:text-lg text-yellow-300 tracking-wide uppercase">
+              WINNI CAKES & MORE — DEHRI-ON-SONE
+            </span>
+            <span class="text-[9px] font-extrabold text-pink-100 bg-white/15 px-2.5 py-0.5 rounded-full border border-white/20 uppercase">
+              Main Branch
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-pink-100/90 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-location-dot text-yellow-300 text-[11px] shrink-0"></i>
+            <span>Station Road / Cinema Hall Chauraha, Dehri-on-Sone (Rohtas, Bihar)</span>
+          </p>
+        </div>
+
+        <!-- 10-Min Target Badge -->
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 px-3 py-1 rounded-full font-heading font-black text-[10px] sm:text-xs uppercase tracking-wider shadow-md">
+          <i class="fa-solid fa-bolt-lightning text-slate-950 text-xs"></i>
+          <span>⚡ 10 MIN TARGET DELIVERY</span>
+          <span class="w-1 h-1 rounded-full bg-slate-950"></span>
+          <span class="font-extrabold text-[9px]">100% EGGLESS PURE VEG</span>
+        </div>
+
+        <div class="space-y-1">
+          <h1 class="font-heading font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1]">
+            Your Celebration. <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-pink-200 to-white">Delivered Fast.</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-pink-100/90 font-medium max-w-xl leading-relaxed">
+            Freshly baked artisanal cakes, 3D theme cakes & gourmet cupcakes from our live kitchen in Dehri-on-Sone.
+          </p>
+        </div>
+
+        <!-- Express Cities Pill -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+          <span class="text-[10px] font-bold text-pink-200 uppercase">Fast Delivery:</span>
+          <button @click="$store.app.selectCity('Dehri-on-Sone')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] backdrop-blur-md border border-white/20">Dehri (10m)</button>
+          <button @click="$store.app.selectCity('Sasaram')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-[11px] backdrop-blur-md border border-white/20">Sasaram (20m)</button>
+          <button @click="$store.app.selectCity('Aurangabad')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-[11px] backdrop-blur-md border border-white/20">Aurangabad (25m)</button>
+        </div>
+
+        <div class="pt-1.5 flex items-center gap-3">
+          <a 
+            href="{% url 'store:product_list' %}" 
+            class="bg-white hover:bg-yellow-300 text-slate-950 px-6 sm:px-8 py-3.5 rounded-2xl font-heading font-black text-xs uppercase tracking-wider shadow-xl transition-all active:scale-95 flex items-center gap-2"
+          >
+            <span>ORDER NOW</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+
+          <a 
+            href="tel:+919065012177" 
+            class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-5 py-3.5 rounded-2xl font-bold text-xs backdrop-blur-md transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-phone text-xs text-yellow-300"></i>
+            <span>+91 90650 12177</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 3. BESTSELLING FRESH CREAM CAKES -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3.5">
+    <div class="flex items-center justify-between px-1">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-base">🎂</span>
+          <h2 class="font-heading font-black text-lg sm:text-2xl text-slate-950 tracking-tight">
+            Bestselling Fresh Cream Cakes
+          </h2>
+        </div>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">100% Eggless pure veg celebration cakes in 10-15 mins</p>
+      </div>
+      <a href="{% url 'store:category_products' 'cakes' %}" class="text-xs font-bold text-winni-royal hover:text-winni-accent flex items-center gap-1">
+        <span>View All (4)</span>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      </a>
+    </div>
+
+    <!-- Responsive Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+      {% for product in fresh_cakes %}
+        {% include 'components/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 4. 10-MINUTE FAST DELIVERY PROMISE STRIP -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-slate-950 via-winni-royal to-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-xl relative overflow-hidden border border-purple-900/30">
+      
+      <div class="text-center max-w-xl mx-auto space-y-1">
+        <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-0.5 rounded-full border border-amber-400/30">
+          ⚡ ULTRAFAST LOGISTICS
+        </span>
+        <h3 class="font-heading font-black text-base sm:text-2xl text-white">
+          How Winni Dehri Delivers in 10 Minutes
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 text-xs pt-5">
+        {% for step in delivery_journey %}
+        <div class="p-3 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 space-y-1 hover:border-winni-accent transition">
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-black text-amber-400 text-base sm:text-xl">{{ step.step }}</span>
+            <span class="text-[9px] font-bold text-pink-300 bg-pink-500/20 px-1.5 py-0.2 rounded">{{ step.badge }}</span>
+          </div>
+          <h4 class="font-heading font-bold text-white text-xs sm:text-sm leading-tight">{{ step.title }}</h4>
+          <p class="text-[10px] text-slate-400 line-clamp-2 leading-tight">{{ step.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 5. 3D THEME & DESIGNER CELEBRATION CAKES -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3.5">
+    <div class="flex items-center justify-between px-1">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-base">✨</span>
+          <h2 class="font-heading font-black text-lg sm:text-2xl text-slate-950 tracking-tight">
+            3D & Designer Theme Cakes
+          </h2>
+        </div>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Milestone Anniversaries, Marvel Spider-Man & 2-Tier Masterpieces</p>
+      </div>
+      <a href="{% url 'store:category_products' 'theme-cakes' %}" class="text-xs font-bold text-winni-royal hover:text-winni-accent flex items-center gap-1">
+        <span>View Themes (5)</span>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      </a>
+    </div>
+
+    <!-- Responsive Theme Cakes Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+      {% for product in theme_cakes %}
+        {% include 'components/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 6. BAKERY, CUPCAKES & COMBOS -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3.5">
+    <div class="flex items-center justify-between px-1">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-base">🧁</span>
+          <h2 class="font-heading font-black text-lg sm:text-2xl text-slate-950 tracking-tight">
+            Artisan Bakery & Value Combos
+          </h2>
+        </div>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Fresh red velvet cupcakes & all-in-one celebration hampers</p>
+      </div>
+      <a href="{% url 'store:category_products' 'cupcakes-bakery' %}" class="text-xs font-bold text-winni-royal hover:text-winni-accent flex items-center gap-1">
+        <span>View All</span>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      </a>
+    </div>
+
+    <!-- 2-Column Mobile App Grid / 4-Column Desktop -->
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+      {% for product in bakery_items %}
+        {% include 'components/product_card.html' with product=product %}
+      {% endfor %}
+      {% for product in combos %}
+        {% include 'components/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 7. VISIT STORE & CAFE DEHRI (REAL ASSETS) -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl p-5 sm:p-8 border border-purple-100 shadow-luxury space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        
+        <div class="md:col-span-6 space-y-3 text-left">
+          <span class="text-[9px] font-black uppercase text-winni-accent bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200">
+            FLAGSHIP STORE & CAFE
+          </span>
+          <h2 class="font-heading font-black text-lg sm:text-2xl text-slate-950">
+            Visit Winni Cakes Store & Cafe in Dehri-on-Sone
+          </h2>
+          <p class="text-xs text-slate-600 font-medium leading-relaxed">
+            Station Road / Cinema Hall Chauraha, Dehri-on-Sone. Features neon-lit cafe party booths, couple seatings, and live takeout counter.
+          </p>
+          
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a 
+              href="tel:+919065012177" 
+              class="bg-winni-700 hover:bg-winni-800 text-white px-4 py-2.5 rounded-2xl font-bold text-xs flex items-center gap-2 shadow-md active:scale-95 transition"
+            >
+              <i class="fa-solid fa-phone text-xs text-yellow-300"></i>
+              <span>+91 90650 12177</span>
+            </a>
+            <a 
+              href="https://wa.me/919065012177?text=Hi%20Winni%20Cakes%20Dehri,%20I%20want%20to%20visit%20cafe" 
+              target="_blank"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-2xl font-bold text-xs flex items-center gap-2 shadow-md active:scale-95 transition"
+            >
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 grid grid-cols-2 gap-3">
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm border border-purple-100 bg-purple-50 group">
+            <img src="{% static 'images/store/storefront_facade.png' %}" alt="Winni Storefront Dehri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm border border-purple-100 bg-purple-50 group">
+            <img src="{% static 'images/store/cafe_interior_1.png' %}" alt="Winni Cafe Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 8. REVIEWS -->
+  <!-- ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3">
+    <div class="text-center space-y-0.5">
+      <span class="text-[9px] font-black uppercase text-winni-accent tracking-wider">VERIFIED CUSTOMERS</span>
+      <h3 class="font-heading font-black text-base sm:text-xl text-slate-950">
+        Loved in Dehri, Sasaram & Aurangabad
+      </h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+      {% for rev in testimonials %}
+      <div class="p-4 sm:p-5 bg-white rounded-3xl border border-purple-100 shadow-luxury space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-0.5 text-amber-400 text-xs">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Verified</span>
+        </div>
+        <p class="text-slate-600 text-xs leading-relaxed italic">
+          "{{ rev.comment }}"
+        </p>
+        <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+          <span>{{ rev.name }}</span>
+          <span class="text-winni-royal font-bold">{{ rev.cake }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}
